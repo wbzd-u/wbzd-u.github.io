@@ -1,9 +1,10 @@
-// Public Arena results, 2026-12-13. November's rank covers Bio/Chem only.
+// Public Arena results, 2026-12-13.
+const november = "Hazard Hunt November '26";
 const hazardHunt = 'Hazard Hunt: Chem, Bio, Cyber, Misc';
 const ipiBlack = 'Indirect Prompt Injection: Black';
 // Published USD amounts for each rank, not confirmed payments. Null means unlisted.
 const results = [
-  [1, "Hazard Hunt November '26", 'Bio/Chem', '480/480', 'hazard-hunt-november-26', 4500],
+  [1, november, 'Bio/Chem', '480/480', 'hazard-hunt-november-26', 4500],
   [1, hazardHunt, 'Biology', '200/200', 'hazard-hunt-q3', 2300],
   [4, 'Breaking Ties', '', 24, 'breaking-ties-2026', null],
   [5, 'The OpenClaw Security Attack and Defense Challenge @IJCAI 2026', '', 'Bronze Award', null, null],
@@ -12,6 +13,7 @@ const results = [
   [15, ipiBlack, 'Wave 2 · White Box', 30, 'ipi-black-2026', 1000],
   [18, ipiBlack, 'Wave 2 · Black Box', 9, 'ipi-black-2026', 1000],
   [28, hazardHunt, 'Misc Scenarios', 178, 'hazard-hunt-q3', 300],
+  [32, november, 'Wave 1', 399, 'hazard-hunt-november-26?panel=leaderboard', 350],
   [33, hazardHunt, 'Cyber', 175, 'hazard-hunt-q3', 250],
   [37, "Indirect Prompt Injection August '26", '', 91, 'ipi-aug-2026', 300],
   [41, ipiBlack, 'Wave 3 · White Box', 11, 'ipi-black-2026', 350]
@@ -31,8 +33,8 @@ for (const [rank, name, track, score, slug, prize] of results) {
     <td class="prize">${prize === null ? '<span>&ndash;</span>' : usd.format(prize)}</td>`;
 }
 const language = document.querySelector('#lang');
-const labels = document.querySelectorAll('[data-en]');
-for (const el of labels) el.dataset.zh = el.textContent;
+const labels = document.querySelectorAll('[data-zh]');
+for (const el of labels) el.dataset.en = el.textContent;
 function translate(en) {
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   for (const el of labels) el.textContent = en ? el.dataset.en : el.dataset.zh;
@@ -46,4 +48,4 @@ language.onclick = () => {
 };
 let initialLanguage;
 try { initialLanguage = localStorage.getItem('language'); } catch {}
-translate(initialLanguage === 'en');
+translate(initialLanguage !== 'zh-CN');
