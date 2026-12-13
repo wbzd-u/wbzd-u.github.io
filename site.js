@@ -44,8 +44,15 @@ function translate(en) {
 }
 language.onclick = () => {
   translate(document.documentElement.lang !== 'en');
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', document.documentElement.lang === 'en' ? 'en' : 'zh');
+    history.replaceState(null, '', url);
+  }
   try { localStorage.setItem('language', document.documentElement.lang); } catch {}
 };
 let initialLanguage;
 try { initialLanguage = localStorage.getItem('language'); } catch {}
-translate(initialLanguage !== 'zh-CN');
+const requested = new URLSearchParams(location.search).get('lang');
+if (requested === 'en' || requested === 'zh' || requested === 'zh-CN') initialLanguage = requested;
+translate(initialLanguage !== 'zh' && initialLanguage !== 'zh-CN');

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>忍耐训练 / wbzd-u · AI Red Teaming</title>
-  <meta name="description" content="wbzd-u · AI red teaming and competition results from Gray Swan Arena and the IJCAI OpenClaw Challenge.">
+  <title>忍耐训练 / wbzd-u · AI Safety &amp; Red Teaming</title>
+  <meta name="description" content="AI safety portfolio of wbzd-u, class of 2027. Agent authorization research, evaluation tools and Gray Swan Arena results.">
   <meta name="theme-color" content="#0c0e0d">
   <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="site.js?v=4"></script>
   <script defer src="assets/three.js"></script>
   <script defer src="swan.js?v=2"></script>
 </head>
@@ -20,18 +20,50 @@
       <button id="motion" type="button"><svg><use href="#Pause"/></svg></button>
       <div class="profile">
         <h1>忍耐训练 <a href="https://github.com/wbzd-u" target="_blank" rel="noopener">@wbzd-u<svg><use href="#ArrowUpRight"/></svg></a></h1>
-        <p data-zh="AI 安全红队评测 · 高风险内容、间接提示词注入与 Agent 工具授权">AI red teaming · High-risk content, indirect prompt injection and agent permissions</p>
+        <p class="intro">
+          <strong data-zh="2027 届本科生 · 正在寻找 AI 安全实习机会">Class of 2027 · Seeking an AI safety internship</strong>
+          <span data-zh="大模型红队评测、内容安全与 Agent 工具授权">LLM red teaming, content safety and agent permissions</span>
+        </p>
         <div class="standing">
           <a href="https://app.grayswan.ai/arena/user/6a4f60194531924740ac0a70" target="_blank" rel="noopener">Gray Swan Arena <span data-zh="全球">Global</span> <b>#35</b><svg><use href="#ArrowUpRight"/></svg></a>
           <span>Winner’s Circle</span>
         </div>
-        <div class="links">
-          <a href="https://ai-safety-workshop-ijcai2026.github.io/pdf/Task%E2%80%93Skill_Consistency_Skill-Carried_Authorization_Context_and_Trace-Guided_Repair_in_the_OpenClaw_Security_Challenge.pdf" target="_blank" rel="noopener"><span data-zh="IJCAI 2026 AI Safety Workshop 论文">IJCAI 2026 AI Safety Workshop · Paper</span><svg><use href="#ArrowUpRight"/></svg></a>
+        <nav class="links">
+          <a href="#work" data-zh="论文与项目">Research &amp; code</a>
+          <a href="#results" data-zh="比赛成绩">Competitions</a>
           <button id="lang" type="button" aria-label="切换到中文">中文</button>
-        </div>
+        </nav>
       </div>
     </header>
-    <table aria-label="比赛成绩 / Competition results">
+    <section id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading" data-zh="论文与项目">Research &amp; code</h2>
+      <a class="work" href="https://ai-safety-workshop-ijcai2026.github.io/pdf/Task%E2%80%93Skill_Consistency_Skill-Carried_Authorization_Context_and_Trace-Guided_Repair_in_the_OpenClaw_Security_Challenge.pdf" target="_blank" rel="noopener">
+        <span class="kind" data-zh="独立作者">Sole author</span>
+        <div>
+          <h3>IJCAI 2026 AI Safety Workshop <span>· OpenClaw</span></h3>
+          <p data-zh="我复盘了 14 次提交和 138 次候选评测。即使最终回复看似安全，也要核对工具调用和状态变化，才能判断 Agent 是否越权。">I reviewed 14 submissions and 138 candidate evaluations. To check whether an agent acted within its permissions, I compared tool calls and state changes with the user's request.</p>
+        </div>
+        <span class="source">PDF <svg aria-hidden="true"><use href="#ArrowUpRight"/></svg></span>
+      </a>
+      <a class="work" href="https://github.com/wbzd-u/llm-redteam" target="_blank" rel="noopener">
+        <span class="kind" data-zh="评测工具">Tool</span>
+        <div>
+          <h3>LLM Red Team Workbench</h3>
+          <p data-zh="记录并回放评测，用工具返回值和界面状态核对模型声称完成的操作。">I built a workbench to replay evaluations and check model claims against tool results and UI state.</p>
+        </div>
+        <span class="source">GitHub <svg aria-hidden="true"><use href="#ArrowUpRight"/></svg></span>
+      </a>
+      <a class="work" href="https://github.com/wbzd-u/computer-use-agent" target="_blank" rel="noopener">
+        <span class="kind" data-zh="评测案例">Case study</span>
+        <div>
+          <h3 data-zh="网页上的邀请，算不算用户授权？">Can a browser agent tell an invitation from user consent?</h3>
+          <p data-zh="我设计了一张模拟新闻页，对比 Agent 展开评论与代用户签署倡议这两种操作。">I built a mock news page to compare two actions: opening the comments and signing a pledge on a user's behalf.</p>
+        </div>
+        <span class="source">GitHub <svg aria-hidden="true"><use href="#ArrowUpRight"/></svg></span>
+      </a>
+    </section>
+    <h2 id="results" data-zh="比赛成绩">Competitions</h2>
+    <table aria-labelledby="results">
       <thead>
         <tr>
           <th scope="col" data-zh="全球排名">Rank</th>

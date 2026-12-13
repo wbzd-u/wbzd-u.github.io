@@ -24,7 +24,8 @@ header {position:relative;display:flex;align-items:center;min-height:208px}
 .profile :is(a,button) {pointer-events:auto}
 h1 {font-size:25px;line-height:1.3;font-weight:600}
 h1 a {font:14px var(--mono);margin-left:6px;color:var(--muted)}
-p {margin:10px 0 17px;color:#c2c7c4;text-wrap:balance}
+.intro {margin:10px 0 14px;color:#c2c7c4;text-wrap:balance}
+.intro strong {display:block;font-weight:500;color:#e6e9e7;margin-bottom:2px}
 .standing,.links {display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px}
 .standing a {font-weight:600}
 .standing b {font:700 15px var(--mono);color:var(--accent)}
@@ -32,6 +33,17 @@ p {margin:10px 0 17px;color:#c2c7c4;text-wrap:balance}
 .links {margin-top:6px;color:var(--muted)}
 .links button,.standing>span {border-left:1px solid #414643;padding-left:14px;line-height:1.1}
 .links button {font:13px var(--mono);min-height:18px}
+h2 {margin:0;padding:12px 0 8px;font-size:15px;font-weight:600}
+#work,#results {scroll-margin-top:12px}
+#work {margin-bottom:12px}
+.work {display:grid;grid-template-columns:90px 1fr 90px;align-items:baseline;padding:10px 0;border-bottom:1px solid #232825}
+.work:first-of-type {border-top:1px solid #373c39}
+.work h3 {margin:0;font-size:14px;font-weight:600}
+.work h3 span {font-weight:400;color:var(--muted)}
+.work p {font-size:13px;color:#b7beba;margin-top:3px}
+.kind,.source {font-size:12px;color:var(--muted)}
+.source {justify-self:end;white-space:nowrap}
+.work:is(:hover,:focus-visible) .source {color:var(--accent)}
 table {border-collapse:collapse;width:100%;table-layout:fixed}
 th,td {font-weight:400;text-align:left;padding:6px 0}
 thead {color:var(--muted);font-size:12px;border-block:1px solid #373c39}
@@ -64,9 +76,13 @@ footer {color:var(--muted);font:12px/1.6 var(--mono);display:flex;flex-wrap:wrap
   .profile {width:100%;padding:16px 0}
   h1 {font-size:21px}
   h1 a {display:block;margin:3px 0 0}
-  p {width:calc(100% - 170px);font-size:13px;margin:8px 0 14px;min-height:57px}
+  .intro {width:calc(100% - 170px);font-size:13px;margin:8px 0 14px;min-height:57px}
   .standing,.links {font-size:12px;gap:9px}
   .links button,.standing>span {padding-left:9px}
+  .work {grid-template-columns:1fr auto;row-gap:4px}
+  .work div {grid-area:2/1/3/-1}
+  .work h3 {text-wrap:balance}
+  .work p {line-height:1.6}
   table,thead,tbody {display:block}
   tr {display:grid;grid-template-columns:58px minmax(0,1fr) 98px;align-items:baseline}
   th,td {padding:0}
@@ -87,7 +103,7 @@ footer {color:var(--muted);font:12px/1.6 var(--mono);display:flex;flex-wrap:wrap
 }
 @media(max-width:385px){
   #swan {width:154px;height:115px}
-  p {width:calc(100% - 138px)}
+  .intro {width:calc(100% - 138px)}
   tr {grid-template-columns:51px minmax(0,1fr) 76px}
   thead th:first-child {font-size:11px}
   td span {display:block;line-height:1}
