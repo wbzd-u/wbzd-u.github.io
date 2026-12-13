@@ -53,7 +53,7 @@ thead th:nth-child(3) {width:21%}
 thead th:nth-child(4) {width:18%}
 thead th:last-child {width:11%}
 tbody tr {border-bottom:1px solid #232825}
-tbody tr:hover {background:#151915}
+tbody tr:not(.winner):hover {background:#151915}
 tbody th {padding-right:12px}
 tbody th a:hover {text-decoration:underline;text-underline-offset:3px}
 td:first-child,.score,.prize {font:14px/1.5 var(--mono);color:#c9cecb}
@@ -62,6 +62,32 @@ td:first-child,.score,.prize {font:14px/1.5 var(--mono);color:#c9cecb}
 .track,td span {font-size:13px;color:var(--muted)}
 .winner td:first-child {color:var(--accent);font-weight:bold}
 .winner svg {margin-left:8px}
+@media (hover:hover) and (pointer:fine) {
+  .winner {position:relative;isolation:isolate}
+  /* A pseudo-element directly on the row would create an extra table cell. */
+  .winner td:first-child::before {
+    content:"";
+    position:absolute;
+    inset:1px -9px;
+    z-index:-1;
+    pointer-events:none;
+    border:2px solid transparent;
+    border-radius:6px;
+    background:
+      linear-gradient(125deg,#56331f 29%,#766335 41%,#797867 53%,#75632b 65%,#6c5126 78%) padding-box,
+      linear-gradient(125deg,#99461a 29%,#e8bf54 41%,#fffce2 53%,#edc148 65%,#d29b35 78%) border-box;
+    background-size:160% 100%;
+    background-position:100% 50%;
+    opacity:0;
+    transition:opacity 150ms ease-out,background-position 350ms ease-out;
+  }
+  .winner:hover td:first-child::before {opacity:1;background-position:50% 50%}
+  .winner:hover :is(td,td span,a) {color:#fff;text-shadow:0 1px 2px #30200c}
+  .winner:hover td:first-child,.winner:hover .prize {color:#ffedaf}
+}
+@media (prefers-reduced-motion:reduce) {
+  .winner td:first-child::before {transition:none}
+}
 footer {color:var(--muted);font:12px/1.6 var(--mono);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-top:16px}
 @media(max-width:850px) {
   #swan {width:280px;height:190px}
