@@ -6,12 +6,14 @@
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const T = window.THREE;
 
-  if (!T || !canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false})) {
-    canvas.style.background = 'url("assets/swan.png") center / contain no-repeat';
+  const context = T && canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true});
+  if (!context) {
+    canvas.style.background = 'url("assets/swan.png?v=2") center / contain no-repeat';
     pause.hidden = true;
     return;
   }
-  const renderer = new T.WebGLRenderer({canvas,alpha:true,premultipliedAlpha:false});
+  const renderer = new T.WebGLRenderer({canvas,context,alpha:true,premultipliedAlpha:true});
+  renderer.setClearColor(0x000000,0);
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-4,4,2.6,-2.6,.1,40);
   camera.position.z = 12;
@@ -130,9 +132,13 @@
   }
   const wings=[];
   for (const side of [-1,1]) {
+    const shoulder = new T.Group();
+    shoulder.position.set(-.66,-.94,.58*side);
+    swan.add(shoulder);
     const wing = new T.Group();
-    swan.add(wing);
-    wings.push(wing);
+    wing.position.copy(shoulder.position).negate();
+    shoulder.add(wing);
+    wings.push({shoulder,side});
     loft(wing,[[2.35,.12,0,0,.42*side],[1.69,-.36,.45,.4,.69*side],
       [1.06,-.59,.62,.52,.81*side],[.18,-.79,.67,.61,.63*side],
       [-.56,-1.05,.54,.46,.55*side],[-1.37,-1.38,0,0,.28*side]],pearl);
@@ -172,19 +178,13 @@
         vec2 shift=vec2(.38*pitch/size.x,0.);
         vec4 source=texture2D(image,p);
         vec3 rgb=vec3(texture2D(image,p+shift).r,source.g,texture2D(image,p-shift).b);
-        float glow=0.;
-        for(int i=0;i<12;i++){
-          float a=float(i)*2.4;
-          vec2 stepUV=vec2(cos(a),sin(a))*(.5+float(i)*.39)*pitch/size;
-          glow+=texture2D(image,uv+stepUV).g/12.;
-        }
         vec3 dist=vec3(length(q+vec2(.11,0.)),length(q),length(q-vec2(.11,0.)));
         vec3 dots=1.-smoothstep(vec3(.29),vec3(.57),dist);
         float scan=.96+.04*sin(grid.y*.42-time*2.);
-        rgb=rgb*(.35+.79*dots)*scan+glow*.16;
-        float alpha=max(max(rgb.r,rgb.g),max(rgb.b,source.a));
-        float fade=smoothstep(.04,.36,uv.y);
-        gl_FragColor=vec4(rgb/max(.001,min(alpha,1.)),min(alpha,1.)*fade);
+        rgb=rgb*(.43+.79*dots)*scan;
+        // Premultiply within the silhouette, including the channel offsets.
+        float alpha=source.a*smoothstep(.04,.36,uv.y);
+        gl_FragColor=vec4(min(rgb,vec3(1.))*alpha,alpha);
       }`
   });
   const plane = new T.Mesh(new T.PlaneGeometry(2,2), print);
@@ -193,15 +193,25 @@
   const target = {x:0,y:0};
   let x=0, y=0, bend=0, last=0, raf=0;
   let paused=reduced.matches, visible=true;
+  let nextFlap=3.5;
+  function moveWings(t) {
+    const elapsed=t-nextFlap;
+    if (elapsed>2.8) nextFlap=t+9+Math.random()*7;
+    const open=T.MathUtils.smoothstep(elapsed,0,.74)*(1-T.MathUtils.smoothstep(elapsed,2.05,2.8));
+    // Two downstrokes between a slower lift and fold.
+    const phase=clamp((elapsed-.74)/1.31,0,1);
+    const stroke=open*Math.sin(tau*phase)**2;
+    for (const {shoulder,side} of wings) {
+      const spread=(side < 0 ? .64 : .9)*open+.28*stroke;
+      const lift=(side < 0 ? .58 : .69)*open-.72*stroke+.016*Math.sin(t*1.38);
+      shoulder.rotation.set(-side*.1*open,-side*spread,lift,'YZX');
+    }
+    swan.position.y=.03*Math.sin(t*1.4)+.1*stroke;
+  }
   function render() {
     const t=clock.value;
-    swan.position.y=.03*Math.sin(t*1.4);
     swan.rotation.y=.48+.055*Math.sin(.67*t)+bend*.065;
-    wings.forEach((wing,i)=>{
-      const stretch=Math.pow(.5+.5*Math.cos(t*.88+2.),7);
-      wing.rotation.x=(i?1:-1)*(.065*Math.sin(t*1.37)+stretch*.45);
-      wing.rotation.z=.04*Math.sin(t*1.38)+stretch*.13;
-    });
+    moveWings(t);
     flexNeck(.28*x+.05*Math.sin(.74*t),-.21*y+.06*Math.sin(1.1*t),
       .7*(bend-x),.28+.73*x+.08*Math.sin(t*.87),.16+.24*y+.06*Math.sin(t*.99));
     renderer.setRenderTarget(model);
